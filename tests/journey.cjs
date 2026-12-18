@@ -27,11 +27,14 @@ async function run() {
     }
     async function hit(i) {
       await click('#stage' + i);
-      await p.waitForSelector('#spot-desk');
+      await p.waitForSelector('#spot-dj');
       assert.equal(await p.evaluate(() => roomId), i);
       assert.equal(await p.getAttribute('body', 'data-mode'), 'room');
       await layout('venue ' + i);
-      await click('#spot-desk');
+      assert.match(await p.innerText('#spot-dj'), /^DJ /);
+      assert.equal(await p.locator('#spot-lights').count(), 0);
+      assert.equal(await p.evaluate(() => Object.keys(stations).join(',')), 'dj,crew,exit');
+      await click('#spot-dj');
       await p.waitForSelector('main:not([hidden])');
     }
     let submit = () => click('main .submit'),
@@ -60,7 +63,7 @@ async function run() {
       await walk('a', () => hero.x <= 441);
       assert.match(await p.innerText('#prompt'), /Enter Pulse/);
       await p.keyboard.press('e');
-      await p.waitForSelector('#spot-desk');
+      await p.waitForSelector('#spot-dj');
       await p.keyboard.press('e');
       assert.equal(await p.getAttribute('body', 'data-mode'), 'room');
       await walk('w', () => hero.y < 660);
@@ -71,8 +74,7 @@ async function run() {
       await click('#spot-crew');
       await p.waitForSelector('dialog[open]');
       await esc();
-      await click('#spot-lights');
-      await p.waitForFunction(() => lights.has(1));
+      await p.waitForSelector('#spot-dj');
       await click('#spot-exit');
       await p.waitForSelector('#stage1');
     }
@@ -158,17 +160,15 @@ async function run() {
       await click('.rating button:nth-child(' + (j + 1) + ')');
       if ([0, 3, 4].includes(i)) {
         assert(await p.locator('main .submit').isDisabled());
-        await p
-          .locator('main textarea')
-          .fill(
-            {
-              0: 'E1 states principles but P1.2 lacks clear quality expectations.',
-              3: 'E7 and the follow-up cover five practices. P1.2 reviews are regularly late.',
-              4: best
-                ? 'E4 shows the warning but no ownership or closure.'
-                : 'E4 reports the issue and proposes a load test, so I gave partial credit.',
-            }[i],
-          );
+        await p.locator('main textarea').fill(
+          {
+            0: 'E1 states principles but P1.2 lacks clear quality expectations.',
+            3: 'E7 and the follow-up cover five practices. P1.2 reviews are regularly late.',
+            4: best
+              ? 'E4 shows the warning but no ownership or closure.'
+              : 'E4 reports the issue and proposes a load test, so I gave partial credit.',
+          }[i],
+        );
       }
       if (i === 4) {
         await y('.submit');

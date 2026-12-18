@@ -14,7 +14,7 @@ The root HTML file loads classic scripts in a fixed order. This keeps the downlo
 | `src/activities.js` | Tests, record handling, evidence sorting and queue rehearsal |
 | `src/game.js` | Stage prerequisites, state transitions, dialogs and DJ tutorial |
 | `src/plaza.js` | Input dispatch, routes, collision checks, sprites and animation loop |
-| `src/venues.js` | Stage interiors, contextual prompts and reception interactions |
+| `src/venues.js` | Stage interiors, contextual prompts and DJ interactions |
 | `src/audio.js` | Original synthesized soundtrack and feedback cues |
 | `src/*.css` | Shared styles, festival layout and venue controls |
 | `assets/` | Original game backgrounds, icon, local fonts and licenses |
@@ -23,11 +23,11 @@ The root HTML file loads classic scripts in a fixed order. This keeps the downlo
 
 ### Interaction model
 
-The game moves through four modes. The gate opens the plaza (`map`). An unlocked entrance opens a venue (`room`). Only its reception can start the corresponding activity (`task`). The debrief is a separate destination after Encore. A locked venue explains its prerequisite.
+The game moves through four modes. The gate opens the plaza (`map`). An unlocked entrance opens a venue (`room`). Only its stage DJ can start the corresponding activity (`task`). The debrief is a separate destination after Encore. A locked venue explains its prerequisite.
 
 The plaza and rooms share a 1672 × 941 coordinate system. The two venue sheets each contain four backgrounds in reading order. Controls are HTML buttons above the canvas so they support focus and direct touch. A keyboard interaction checks the current position again at the moment E is pressed. The controller ignores movement keys in dialogs and text fields.
 
-To adjust a room, edit its entry in `venues` and the corresponding entry in `stages`. Keep the spawn point outside the reception and exit zones. Check the distances with both keyboard and pointer controls. Avoid revealing answers through pre-test tips.
+To adjust a room, edit its entry in `venues` and the corresponding entry in `stages`. Keep the spawn point outside the DJ and exit zones. Check the distances with both keyboard and pointer controls. Avoid revealing answers through pre-test tips.
 
 ### Checks
 
@@ -53,7 +53,7 @@ The build requires only Node.js. It checks the number of goals, records and test
 1. Push the repository to the `main` branch of a GitHub repository with Pages available.
 2. In **Settings → Pages → Build and deployment**, choose **GitHub Actions** as the source.
 3. In **Actions**, select **Publish RavePass** and run it on `main` if the first push preceded setup. Subsequent pushes to `main` trigger it automatically.
-4. Use the URL from the `github-pages` environment. Verify the entrance, reception and audio controls on the deployed page. Update the live links if you choose Pages as the primary host.
+4. Use the URL from the `github-pages` environment. Verify the entrance, DJ and audio controls on the deployed page. Update the live links if you choose Pages as the primary host.
 
 The [workflow](../.github/workflows/pages.yml) builds and uploads only `dist/`. GitHub describes the supported actions and permissions in [Using custom workflows with GitHub Pages](https://docs.github.com/en/pages/getting-started-with-github-pages/using-custom-workflows-with-github-pages).
 

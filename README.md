@@ -19,13 +19,13 @@ RavePass is an educational browser game for **SENG 440 · CO6 · G12**. It uses 
 ## Your first minute
 
 1. Select **Enter Festival**. Find the yellow player marker and head to the green headphones in the upper left.
-2. When **E · Enter Pulse** appears, press **E**. Inside, walk up to **Reception** and press **E** again to start the pre-test.
-3. On touch screens, tap the building, then the desk. The same destinations are available as buttons.
+2. When **E · Enter Pulse** appears, press **E**. Inside, walk up to **DJ Pulse** and press **E** again to start the pre-test.
+3. On touch screens, tap the building, then the DJ. The same destinations are available as buttons.
 4. Ask **DJ Nova** in the plaza for a tutorial. For a presentation, try the unscored **Quick demo**. For a measured session, take the pre-test before trying the demo.
 
-| Approach a venue | Check in at Reception |
+| Approach a venue | Meet DJ Pulse |
 | :---: | :---: |
-| ![Entry prompt at Pulse](docs/images/door.jpg) | ![Reception prompt for the pre-test](docs/images/reception.jpg) |
+| ![Entry prompt at Pulse](docs/images/door.jpg) | ![DJ prompt for the pre-test](docs/images/dj.jpg) |
 
 ## The eight venues
 
@@ -42,7 +42,7 @@ Finish Pulse and Lotus first. Explore the five investigations in any order, then
 | 07 · Orbit | Choose two improvements | Run a crowd surge and change one safeguard at a time. |
 | 08 · Encore | Post-test and debrief | Compare outcomes, review feedback and export your summary. |
 
-![Orbit's space-themed reception with a crew member and star field control](docs/images/orbit.jpg)
+![DJ Orbit performing under the stage lights](docs/images/orbit.jpg)
 
 > Try Orbit twice. First enable the peak-load test alone. Then assign an owner and verify closure. Watch the queue and explain what changed.
 
@@ -52,14 +52,14 @@ Finish Pulse and Lotus first. Explore the five investigations in any order, then
 | --- | --- |
 | **W A S D** or arrow keys | Walk in the plaza and inside a venue |
 | **Shift** while moving | Run |
-| **E** | Use the nearby entrance, desk, crew member, light console or exit |
+| **E** | Use the nearby entrance, stage DJ, crew member or exit |
 | **1–8** in the plaza | Walk to a venue |
 | **?** in the plaza | Visit DJ Nova |
 | **Esc** | Close a dialog, return to the room or leave the venue |
 | **Map** | Return directly to the plaza |
 | Tap or click | Walk to a destination and interact |
 
-The menu includes reduced motion, volume, fullscreen and a stage directory. The case timer starts at the Lotus briefing and allows overtime. The five investigations award up to **290 points**. The two eight-question tests are tracked separately. Written reasoning is intended for human review.
+Stage lights and effects are on as soon as you enter. Reduced motion keeps the lighting still. The menu includes reduced motion, volume, fullscreen and a stage directory. The case timer starts at the Lotus briefing and allows overtime. The five investigations award up to **290 points**. The two eight-question tests are tracked separately. Written reasoning is intended for human review.
 
 ## Run locally
 

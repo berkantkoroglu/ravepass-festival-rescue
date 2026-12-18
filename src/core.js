@@ -226,7 +226,7 @@ function split(k, l) {
 }
 function summary() {
   return [
-    'RavePass Gate Check 2.1 | Festival edition 3.1',
+    'RavePass Gate Check 2.1 | Festival edition 3.2',
     'Pre ' +
       correct('pre', q) +
       '/8 | Post ' +

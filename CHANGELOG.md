@@ -1,5 +1,10 @@
 # Changelog
 
+## 3.2.0 · Stage DJs
+
+- Each venue has its own DJ with twin turntables. Press E nearby or tap the DJ to start the activity.
+- Stage lighting and particles are always on. Reduced motion keeps them still.
+
 ## 3.1.0 · Venue interiors
 
 - Added eight walkable interiors with reception desks, crew tips, stage effects and exits.

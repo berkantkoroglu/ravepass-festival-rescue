@@ -64,11 +64,11 @@
   transform: translateY(-4px);
   box-shadow: 0 0 19px var(--room);
 }
-#spot-desk {
+#spot-dj {
   height: 31%;
   width: 23%;
 }
-#spot-desk span {
+#spot-dj span {
   background: var(--room);
   color: #110d23;
   border-color: #ffffff9c;
@@ -122,8 +122,12 @@
   opacity: 0.94;
 }
 @media (max-width: 660px) {
+  #spot-dj span, #spot-crew span {
+    position: relative;
+    bottom: 9px;
+  }
   .spot span,
-  #spot-desk span,
+  #spot-dj span,
   #spot-exit span {
     border-width: 1px;
     font-size: clamp(10px, 2.7vw, 14px);
@@ -137,9 +141,6 @@
     font-size: 13px;
     top: 2%;
     border-width: 1px;
-  }
-  [data-mode='room'] #compact button:last-child {
-    grid-column: span 2;
   }
 }
 @media (prefers-reduced-motion: reduce) {

@@ -8,10 +8,10 @@ Festivalde tarayıcılar çöktü. 8.000 kişi 75 dakika bekledi. Test ekibinin 
 
 1. **Enter Festival** ile meydana gir. Sarı işaretin altındaki karakter sensin.
 2. **WASD** veya yön tuşlarıyla sol üstteki yeşil kulaklıklı Pulse sahnesine yürü. **E · Enter Pulse** çıktığında **E** tuşuna bas.
-3. Salonun ortasındaki **Reception** masasına yaklaş. **E · Start pre-test** çıktığında tekrar **E** tuşuna bas.
-4. Fareyle veya dokunarak oynuyorsan önce binayı, sonra içerideki resepsiyonu seç. İstersen sahne çalışanıyla konuş, ışık panelini dene veya **Exit** ile meydana dön.
+3. Salonun ortasındaki **DJ Pulse**’a yaklaş. **E · Start pre-test** çıktığında tekrar **E** tuşuna bas.
+4. Fareyle veya dokunarak oynuyorsan önce binayı, sonra içerideki DJ’i seç. Sahne ışıkları otomatik olarak yanar ve açık kalır. İstersen sahne çalışanıyla konuş veya **Exit** ile meydana dön.
 
-![Pulse resepsiyonu](images/pulse.jpg)
+![DJ Pulse](images/pulse.jpg)
 
 **Esc** açık pencereyi kapatır. Görev içindeyken salona, salondayken meydana döner. **Map** doğrudan meydana çıkar. Yazı yazarken hareket kısayolları devreye girmez.
 

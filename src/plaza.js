@@ -21,7 +21,7 @@ const palette = [
   ],
   skin = ['#e89660', '#ffcd95', '#97523d', '#bd714d', '#ffb98a'],
   hair = ['#191434', '#5d244e', '#361733', '#ffd265', '#fa3183', '#18dbc9', '#863de3'];
-function person(x, y, id, t, kind = 'fan', size = 2.7) {
+function person(x, y, id, t, kind = 'fan', size = 2.7, djColor = '#45fff1') {
   const dj = kind === 'dj',
     me = kind === 'player',
     walk = kind === 'walk' || (me && walking),
@@ -30,7 +30,7 @@ function person(x, y, id, t, kind = 'fan', size = 2.7) {
   let bounce = s.still ? 0 : Math.sin(phase),
     up = Math.round(Math.max(0, bounce) * (dance ? 1.6 : walk ? 1 : 0)),
     step = walk && !s.still ? Math.sign(Math.sin(12 * t)) : 0;
-  const color = me ? '#f7ff66' : dj ? '#45fff1' : palette[id % 8],
+  const color = me ? '#f7ff66' : dj ? djColor : palette[id % 8],
     face = skin[id % 5],
     h = dj ? '#ee3aba' : me ? '#f2e997' : hair[id % 7],
     edge = '#100b25';

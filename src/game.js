@@ -104,7 +104,7 @@ function settings() {
     `<div class="line row"><b>Original soundtrack</b>${button(s.mute ? 'Turn on' : 'Mute', 'soundToggle();settings()', '')}</div><label class="line row">Volume <input style="width:55%" type="range" min="0" max="0.8" step=".05" value="${s.volume ?? 0.32}" oninput="s.volume=+this.value;save();mix()"></label>
  <div class="line row">Reduce motion ${button(s.still ? 'On' : 'Off', "s.still=!s.still;document.body.classList.toggle('still',s.still);save();settings()", '')}</div>
  <div class="actions">${button('How to play', 'tutorial(0)', '')}${button('Stage list', 'stageList()', '')}${button('Full screen', 'full()', '')}${button('Start over', 'reset()', '')}</div>
- <p class="note">${saved ? 'Your progress stays in this browser.' : 'Local saves are unavailable. Keep this tab open.'} Start over erases this run.</p><small>CO6 / G12 • Festival edition 3.1 • K1, K2, K5</small>`,
+ <p class="note">${saved ? 'Your progress stays in this browser.' : 'Local saves are unavailable. Keep this tab open.'} Start over erases this run.</p><small>CO6 / G12 • Festival edition 3.2 • K1, K2, K5</small>`,
   );
 }
 async function full() {
@@ -223,7 +223,7 @@ function square() {
     `<button class="door nova" style="--c:#75ffe3;left:50%;top:44%" aria-label="DJ Nova tutorial" onclick="travel(0)"><span class="label">DJ NOVA <em>?</em></span></button>`;
   $('#mission').innerHTML =
     `<div class="hint"><span class="tiny">${n === 9 ? 'SET COMPLETE' : n === 1 ? 'FIRST STOP' : 'UP NEXT'}</span><strong>${n === 9 ? 'Your festival report' : b.name + ' · ' + b.title}</strong></div>
- <div class="how">${n === 1 ? 'Enter Pulse, then check in at Reception. DJ Nova can help.' : n === 9 ? 'Review your decisions and save your result.' : b.task}<small id="walkTip">WASD / arrows to walk &nbsp; • &nbsp; E to interact</small></div>
+ <div class="how">${n === 1 ? 'Enter Pulse and meet DJ Pulse. DJ Nova is your plaza guide.' : n === 9 ? 'Review your decisions and save your result.' : b.task}<small id="walkTip">WASD / arrows to walk &nbsp; • &nbsp; E to interact</small></div>
  ${button(n === 9 ? 'Results →' : n === 1 ? 'Start →' : 'Continue →', n === 9 ? 'openStage(9)' : 'travel(' + n + ')', 'primary direct')}`;
   $('#compact').innerHTML =
     button('DJ Nova · Tutorial', 'visit(0)', '') +
@@ -283,7 +283,7 @@ function visit(i) {
 function openStage(i) {
   if ((i === 9 && !s.done.post) || (i !== 9 && !allowed(i))) return;
 
-  if (i < 9 && (mode !== 'room' || roomId !== i || roomTarget() !== 'desk')) return;
+  if (i < 9 && (mode !== 'room' || roomId !== i || roomTarget() !== 'dj')) return;
   if (i === 2 && !s.start) s.start = Date.now();
   s.at = i;
   setMode('task');
@@ -304,7 +304,7 @@ const guide = [
   ],
   [
     'Follow the glowing sign',
-    `Start with <b>01 Pulse</b> for eight baseline decisions. <b>02 Lotus</b> gives you a short briefing and eight records. Then the five investigation stages open. Walk up to a door and press E to enter. Inside, approach Reception and press E again to start the activity. You can also click or tap the building and desk. Esc takes you back one step. Map returns to the plaza.`,
+    `Start with <b>01 Pulse</b> for eight baseline decisions. <b>02 Lotus</b> gives you a short briefing and eight records. Then the five investigation stages open. Walk up to a door and press E to enter. Inside, approach the stage DJ and press E again to start the activity. You can also click or tap the building and DJ. Esc takes you back one step. Map returns to the plaza.`,
   ],
   [
     'Build a case with TMMi',
