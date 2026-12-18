@@ -1,6 +1,6 @@
 # Development and deployment
 
-[Project overview](../README.md) · [Published game](https://ravepass-festival-rescue.basicmesa7.chatgpt.site/)
+[Project overview](../README.md) · [Published game](https://berkantkoroglu.github.io/ravepass-festival-rescue/)
 
 ## Runtime
 
@@ -53,11 +53,11 @@ The build requires only Node.js. It checks the number of goals, records and test
 1. Push the repository to the `main` branch of a GitHub repository with Pages available.
 2. In **Settings → Pages → Build and deployment**, choose **GitHub Actions** as the source.
 3. In **Actions**, select **Publish RavePass** and run it on `main` if the first push preceded setup. Subsequent pushes to `main` trigger it automatically.
-4. Use the URL from the `github-pages` environment. Verify the entrance, DJ and audio controls on the deployed page. Update the live links if you choose Pages as the primary host.
+4. Use the URL from the `github-pages` environment. Verify the entrance, DJ and audio controls on the deployed page.
 
 The [workflow](../.github/workflows/pages.yml) builds and uploads only `dist/`. GitHub describes the supported actions and permissions in [Using custom workflows with GitHub Pages](https://docs.github.com/en/pages/getting-started-with-github-pages/using-custom-workflows-with-github-pages).
 
-The existing Sites deployment is independent of GitHub. Publishing through Pages creates a separate address. GitHub pushes do not change the Sites deployment or migrate saved games between origins.
+The game stores progress locally for each browser origin. Players moving from a different host can export their summary there before starting a new run on GitHub Pages.
 
 ## Release checklist
 

@@ -10,4 +10,4 @@ playwright-report/
 Thumbs.db
 .idea/
 .vscode/
-.openai/
+/.*/hosting.json

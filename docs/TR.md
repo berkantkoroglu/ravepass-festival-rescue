@@ -1,6 +1,6 @@
 # RavePass · Türkçe hızlı başlangıç
 
-[Canlı oyunu aç](https://ravepass-festival-rescue.basicmesa7.chatgpt.site/) · [Proje ana sayfası](../README.md)
+[Canlı oyunu aç](https://berkantkoroglu.github.io/ravepass-festival-rescue/) · [Proje ana sayfası](../README.md)
 
 Festivalde tarayıcılar çöktü. 8.000 kişi 75 dakika bekledi. Test ekibinin hangi uyarıyı kaçırdığını bulmak ve bir sonraki festival için iki iyileştirme seçmek senin görevin.
 
@@ -39,4 +39,4 @@ git push -u origin main
 
 Kaynak ZIP arşivinde Git geçmişi bulunmaz. Arşivi kullanıyorsan önce çıkar, proje klasöründe `git init -b main`, `git add .` ve `git commit -m "Initial release"` komutlarını çalıştır.
 
-GitHub Pages'i kullanmak için **Settings → Pages → Build and deployment** altında **GitHub Actions** seç. Gerekirse **Actions → Publish RavePass → Run workflow** seçeneğiyle ilk yayını başlat. Sonraki `main` gönderimleri Pages sürümünü günceller. Mevcut canlı Sites adresi bağımsız çalışır.
+GitHub Pages'i kullanmak için **Settings → Pages → Build and deployment** altında **GitHub Actions** seç. Gerekirse **Actions → Publish RavePass → Run workflow** seçeneğiyle ilk yayını başlat. Sonraki `main` gönderimleri Pages sürümünü günceller.

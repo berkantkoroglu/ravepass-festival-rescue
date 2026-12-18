@@ -4,7 +4,7 @@
 
 **8,000 fans. One broken gate. Which warning did the test team miss?**
 
-[**Play the live game**](https://ravepass-festival-rescue.basicmesa7.chatgpt.site/) · [Türkçe rehber](docs/TR.md) · [Development & deployment](docs/DEVELOPMENT.md)
+[**Play the live game**](https://berkantkoroglu.github.io/ravepass-festival-rescue/) · [Türkçe rehber](docs/TR.md) · [Development & deployment](docs/DEVELOPMENT.md)
 
 ![An overhead view of eight festival venues surrounding DJ Nova and a dancing crowd](docs/images/plaza.jpg)
 
