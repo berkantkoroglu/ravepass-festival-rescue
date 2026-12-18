@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#0d0921" />
+    <title>RavePass • Festival Rescue</title>
+    <meta
+      name="description"
+      content="A festival entry system has crashed. Explore eight venues, assess the test evidence and rehearse a safer opening night."
+    />
+    <link rel="icon" href="assets/icon.svg" />
+    <link rel="stylesheet" href="src/base.css" />
+    <link rel="stylesheet" href="src/festival.css" />
+    <link rel="stylesheet" href="src/venues.css" />
+  </head>
+  <body>
+    <div id="gate">
+      <button id="entry" onclick="enter()" aria-label="Enter festival">
+        <img id="gatepic" alt="" src="assets/entrance.png" /><canvas
+          id="sparks"
+          aria-hidden="true"
+        ></canvas>
+        <div class="gateText">
+          <span class="outage">SYSTEM OFFLINE</span>
+          <h1>8,000 fans. One broken gate.</h1>
+          <span class="tagline"
+            >The scanners crashed. Investigate the testing process before the next show.</span
+          ><span class="play">ENTER FESTIVAL &nbsp; ▸</span
+          ><small>SOLO &nbsp; / &nbsp; 30–45 MIN &nbsp; / &nbsp; TMMi + TAMAR</small>
+        </div>
+      </button>
+    </div>
+    <header id="bar">
+      <div class="mark"><i>ϟ</i>RAVE<span>PASS</span></div>
+      <div class="readouts">
+        <span id="stamps"></span><span id="score"></span><span id="timer"></span>
+      </div>
+      <div class="controls">
+        <button id="back" onclick="square()" title="Festival map">Map</button
+        ><button id="sound" onclick="soundToggle()" aria-label="Music"></button
+        ><button id="help" onclick="tutorial(0)" title="DJ Nova · How to play">?</button
+        ><button id="menu" onclick="settings()" aria-label="Settings"></button>
+      </div>
+    </header>
+    <section id="world" hidden aria-label="Festival plaza">
+      <div class="field">
+        <div id="map">
+          <img alt="Eight stages surrounding the central DJ booth" id="mapPic" src="assets/plaza.png" />
+          <div id="interior" aria-hidden="true"></div>
+          <canvas id="dancers" width="1672" height="941" aria-hidden="true"></canvas>
+          <div id="doors"></div>
+          <button id="prompt" hidden onclick="interact()" aria-live="polite"></button>
+        </div>
+      </div>
+      <div id="mission"></div>
+      <div id="compact"></div>
+    </section>
+    <main tabindex="-1" hidden></main>
+    <dialog aria-labelledby="dialogTitle"></dialog>
+    <div id="toast" role="status"></div>
+    <script src="src/case.js"></script>
+    <script src="src/core.js"></script>
+    <script src="src/audio.js"></script>
+    <script src="src/plaza.js"></script>
+    <script src="src/game.js"></script>
+    <script src="src/activities.js"></script>
+    <script src="src/venues.js"></script>
+    <script>
+      boot();
+    </script>
+  </body>
+</html>

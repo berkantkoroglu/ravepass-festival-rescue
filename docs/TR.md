@@ -1,0 +1,42 @@
+# RavePass · Türkçe hızlı başlangıç
+
+[Canlı oyunu aç](https://ravepass-festival-rescue.basicmesa7.chatgpt.site/) · [Proje ana sayfası](../README.md)
+
+Festivalde tarayıcılar çöktü. 8.000 kişi 75 dakika bekledi. Test ekibinin hangi uyarıyı kaçırdığını bulmak ve bir sonraki festival için iki iyileştirme seçmek senin görevin.
+
+## Oyuna giriş
+
+1. **Enter Festival** ile meydana gir. Sarı işaretin altındaki karakter sensin.
+2. **WASD** veya yön tuşlarıyla sol üstteki yeşil kulaklıklı Pulse sahnesine yürü. **E · Enter Pulse** çıktığında **E** tuşuna bas.
+3. Salonun ortasındaki **Reception** masasına yaklaş. **E · Start pre-test** çıktığında tekrar **E** tuşuna bas.
+4. Fareyle veya dokunarak oynuyorsan önce binayı, sonra içerideki resepsiyonu seç. İstersen sahne çalışanıyla konuş, ışık panelini dene veya **Exit** ile meydana dön.
+
+![Pulse resepsiyonu](images/pulse.jpg)
+
+**Esc** açık pencereyi kapatır. Görev içindeyken salona, salondayken meydana döner. **Map** doğrudan meydana çıkar. Yazı yazarken hareket kısayolları devreye girmez.
+
+## Görevler
+
+Pulse ön testinden sonra Lotus’ta sekiz kaydı aç. Sonraki beş sahneyi dilediğin sırayla gez. Solar’da kanıtları sınıflandır, Glacier’da görüşmeyi doğrula, Ember’da hedefleri puanla ve Canopy’de puanları birleştir. Orbit’te iki değişiklik seç ve giriş kuyruğunu yeniden canlandır. Encore son test ve sonuç raporunu açar.
+
+TMMi, test sürecinde hangi hedef ve uygulamaları arayacağını gösterir. TAMAR, kanıtın bir kararı destekleyip desteklemediğini değerlendirirken ve puanları birleştirirken yol gösterir.
+
+## Sınıfta kullanım
+
+- Sunumda DJ Nova’nın **Quick demo** seçeneğiyle bir dakikalık örnek yapabilirsin. Bir uyarının kayda geçmesi ile problemin çözüldüğünün doğrulanması arasındaki farkı tartışın.
+- Gerçek bir pilotta önce ön testi tamamlayın. Otomatik test ve sunum skorları pilot verisi sayılmaz.
+- Sonunda **Copy summary** veya **Save text file** ile anonim özeti kaydet. Ortak bilgisayarda sonraki kişi için menüden **Start over** seçeneğini kullan.
+- İlerleme tarayıcıya özeldir. Çevrimdışı sürümden canlı siteye kendiliğinden taşınmaz.
+
+## GitHub'a gönderme
+
+GitHub'da boş bir depo oluştur. Yeni depoya README, lisans veya .gitignore ekleme. Hazır yerel depodaki terminalde aşağıdaki komutları kendi depo adresinle çalıştır.
+
+```sh
+git remote add origin https://github.com/KULLANICI/DEPO.git
+git push -u origin main
+```
+
+Kaynak ZIP arşivinde Git geçmişi bulunmaz. Arşivi kullanıyorsan önce çıkar, proje klasöründe `git init -b main`, `git add .` ve `git commit -m "Initial release"` komutlarını çalıştır.
+
+GitHub Pages'i kullanmak için **Settings → Pages → Build and deployment** altında **GitHub Actions** seç. Gerekirse **Actions → Publish RavePass → Run workflow** seçeneğiyle ilk yayını başlat. Sonraki `main` gönderimleri Pages sürümünü günceller. Mevcut canlı Sites adresi bağımsız çalışır.

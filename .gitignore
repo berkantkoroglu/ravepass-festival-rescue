@@ -1,0 +1,13 @@
+node_modules/
+dist/
+RavePass.html
+test-results/
+playwright-report/
+.env
+.env.*
+*.log
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+.openai/

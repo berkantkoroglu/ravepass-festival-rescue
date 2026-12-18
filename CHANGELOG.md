@@ -1,0 +1,13 @@
+# Changelog
+
+## 3.1.0 · Venue interiors
+
+- Added eight walkable interiors with reception desks, crew tips, stage effects and exits.
+- Limited E interactions to nearby targets and added contextual prompts. Tapping a destination still works without a keyboard.
+- Added a return path from an activity to its venue with Esc. The Map control remains available for a direct return to the plaza.
+- Split the runtime into editable source files and bundled local assets. Added browser tests, a standalone export and GitHub Pages deployment.
+- Kept the eight paired questions, 21-goal scope and 290-point scoring model.
+
+## 3.0 · Festival edition
+
+- Introduced the playable plaza, DJ Nova tutorial, stage-based activities and gate rehearsal.

@@ -1,0 +1,149 @@
+/* Each venue sheet contains two rows of two complete backgrounds. */
+#interior {
+  display: none;
+  position: absolute;
+  inset: 0;
+  background-size: 200.6% 200.9%;
+  image-rendering: pixelated;
+}
+[data-mode='room'] #mapPic {
+  display: none;
+}
+[data-mode='room'] #interior {
+  display: block;
+}
+#interior.first {
+  background-image: url('../assets/venues-1.png');
+}
+#interior.second {
+  background-image: url('../assets/venues-2.png');
+}
+[data-mode='room'] #mission .tiny {
+  color: var(--room);
+}
+[data-mode='room'] #mission .hint {
+  min-width: 16%;
+}
+[data-mode='room'] .hint strong {
+  font: 700 clamp(21px, 2.2vw, 36px) / 1.05 Pixel;
+}
+[data-mode='room'] .direct {
+  background: var(--room);
+  border-color: var(--room);
+  box-shadow: 0 3px #534c74;
+}
+.spot,
+.spot:enabled:hover {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  width: 16%;
+  height: 21%;
+  background: transparent;
+  border: 0;
+  padding: 0;
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  touch-action: manipulation;
+}
+.spot span {
+  font:
+    700 clamp(11px, 1.45cqw, 25px) / 1.35 Space,
+    sans-serif;
+  padding: 0.16em 0.7em;
+  background: #100b26ee;
+  box-shadow: 0 0.17em #100920;
+  color: white;
+  white-space: nowrap;
+  border: 2px solid var(--room);
+  border-radius: 0.5em;
+  transition: transform 0.2s;
+}
+.spot:hover span,
+.spot:focus-visible span {
+  transform: translateY(-4px);
+  box-shadow: 0 0 19px var(--room);
+}
+#spot-desk {
+  height: 31%;
+  width: 23%;
+}
+#spot-desk span {
+  background: var(--room);
+  color: #110d23;
+  border-color: #ffffff9c;
+  font-size: clamp(12px, 1.75cqw, 30px);
+  box-shadow:
+    0 4px #170928,
+    0 0 15px #0008;
+}
+#spot-exit {
+  align-items: center;
+  height: 9%;
+  width: 18%;
+}
+#spot-exit span {
+  letter-spacing: 1.4px;
+  text-transform: uppercase;
+  font: 700 clamp(11px, 1.4cqw, 23px) Pixel;
+  background: #141028;
+  border-color: #e2ddfc;
+}
+#prompt,
+#prompt:hover:enabled {
+  position: absolute;
+  top: 4%;
+  left: 50%;
+  z-index: 4;
+  transform: translateX(-50%);
+  background: #100924f7;
+  border: 2px solid var(--accent);
+  font: 700 clamp(14px, 1.65cqw, 25px) / 1.25 Space;
+  display: flex;
+  align-items: center;
+  gap: 0.6em;
+  color: white;
+  white-space: nowrap;
+  box-shadow:
+    0 4px #070414,
+    0 0 30px #09051d;
+  padding: 0.35em 0.85em 0.35em 0.42em;
+}
+#prompt kbd {
+  font: 700 1.2em/1.2 Pixel;
+  color: #0b0624;
+  background: var(--accent);
+  border-radius: 5px;
+  box-shadow: 0 3px #655786;
+  min-width: 1.45em;
+}
+.door.inRange .label {
+  top: 43%;
+  opacity: 0.94;
+}
+@media (max-width: 660px) {
+  .spot span,
+  #spot-desk span,
+  #spot-exit span {
+    border-width: 1px;
+    font-size: clamp(10px, 2.7vw, 14px);
+    padding: 0.12em 0.45em;
+  }
+  #spot-exit {
+    width: 26%;
+    height: 11%;
+  }
+  #prompt {
+    font-size: 13px;
+    top: 2%;
+    border-width: 1px;
+  }
+  [data-mode='room'] #compact button:last-child {
+    grid-column: span 2;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .spot span {
+    transition: none;
+  }
+}
