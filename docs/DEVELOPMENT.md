@@ -39,7 +39,9 @@ npm test
 npm run build
 ```
 
-The first journey checks a partial-credit desktop run (270/290). The second uses a 375 × 812 viewport and the full-credit path (290/290). The tests open the eight rooms, check locked stages, exercise the evidence follow-up, restore a written note after reload, compare two rehearsal outcomes and verify the summary. A simulated clipboard keeps the system clipboard untouched.
+The browser journeys exercise the default classroom session on desktop (100/120) and mobile (120/120), and the full case on desktop (270/290). They cover all eight rooms, locks, the follow-up, restoring a selection after reload, rating without typing, the gate rehearsal and summary export. The simulated clipboard leaves the system clipboard untouched.
+
+The shortened route uses the original evidence and rating IDs. The mode selector uses `?mode=full` for the complete case. The two routes use separate storage keys. The full case can resume earlier version 3 saves.
 
 Set `GAME_URL` to test a local HTTP build or another standalone file. `BROWSER_CHANNEL` defaults to `chrome`. Automated checks use isolated browser contexts and do not represent learner results.
 
@@ -62,7 +64,7 @@ The game stores progress locally for each browser origin. Players moving from a 
 ## Release checklist
 
 - Test a fresh run and a resumed run. Check that E outside a hotspot cannot start an activity.
-- Compare scoring changes with the case rationale, confirm all paired items and review written explanations manually.
+- Compare scoring changes with the case rationale, confirm all paired items and review expert feedback manually.
 - Test the standalone HTML with the network disconnected.
 - Keep signed declarations, pilot observations, personal details, tokens and deployment credentials out of the public tree.
 - For a new release, update the version, screenshots and changelog together.

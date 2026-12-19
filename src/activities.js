@@ -1,23 +1,23 @@
 function records() {
   return (
     heading(
-      'Lotus / ' + s.read.length + ' of 8 opened',
+      'Lotus / ' + s.read.length + ' of ' + recordIds.length + ' opened',
       'The evidence room',
       'Open every record. Compare what people say with what the records show.',
     ) +
-    meter(s.read.length, 8) +
+    meter(s.read.length, recordIds.length) +
     '<div class="grid">' +
-    ev
-      .map(([k, t], i) =>
+    recordIds
+      .map((i) =>
         button(
-          `<span class="tag">E${i + 1} · ${k}</span>${t}<small>${s.read.includes(i + 1) ? '✓ Opened' : 'Open record ↗'}</small>`,
+          `<span class="tag">E${i + 1} · ${ev[i][0]}</span>${ev[i][1]}<small>${s.read.includes(i + 1) ? '✓ Opened' : 'Open record ↗'}</small>`,
           `showDoc(${i + 1})`,
           'doc ' + (s.read.includes(i + 1) ? 'read' : ''),
         ),
       )
       .join('') +
     '</div><div class="actions">' +
-    advance('Map', s.read.length !== 8) +
+    advance('Map', s.read.length !== recordIds.length) +
     button('Review briefing', 's.briefed=false;render()', '') +
     '</div>'
   );
@@ -29,7 +29,7 @@ function showDoc(n) {
     `<span class="tag">${kind}</span><small>${who}</small><p class="paper">${a}</p><p class="note">${z}</p>${button('Close record', 'modal.close()')}`,
   );
   if (!s.read.includes(n)) s.read.push(n);
-  if (s.read.length === 8 && !s.done.evidence) {
+  if (s.read.length === recordIds.length && !s.done.evidence) {
     s.done.evidence = true;
     celebrate(true);
   }
@@ -122,11 +122,12 @@ const reasons = [
   'The report tracks progress and is discussed with management.',
   'The interview concerns participation in product risk assessment.',
 ];
-const order = [1, 0, 2, 3, 7, 4, 6, 5, 8, 11, 12, 9, 10, 13];
+const order = classroom ? [] : [1, 0, 2, 3, 7, 4, 6, 5, 8, 11, 12, 9, 10, 13];
+const routeCount = recordIds.length + order.length;
 function routing() {
   let n = s.pos.route || 0,
-    m = n >= 8,
-    i = m ? order[n - 8] : n,
+    m = n >= recordIds.length,
+    i = m ? order[n - recordIds.length] : recordIds[n],
     k = m ? 'micro' : 'sort',
     marked = !!s.marked[k + i],
     target = m ? quick[i] : g[maps[i]],
@@ -135,30 +136,32 @@ function routing() {
     ar = areas.find((a) => a[2] === abbr),
     ans = m ? +id.slice(-1) : maps[i],
     chosen = s[k][i],
-    opts = m ? scope(abbr).map((x) => [+x[0].slice(-1), x[0], x[1]]) : g.map((x, j) => [j, x[0], x[1]]);
+    opts = m
+      ? scope(abbr).map((x) => [+x[0].slice(-1), x[0], x[1]])
+      : g.map((x, j) => [j, x[0], x[1]]).filter(([j]) => !classroom || [3, 4, 6].includes(j));
   let explain = m ? target[5] : reasons[i],
     src = m ? target[2] + ' · p. ' + target[3] : 'pp. ' + target[3];
   return (
     heading(
-      'LO1 + LO2 / ' + (n + 1) + ' of 22',
+      'LO1 + LO2 / ' + (n + 1) + ' of ' + routeCount,
       m ? 'Route the crew' : 'Connect the evidence',
       m
         ? 'Match each action to a goal in its process area. These 14 decisions are unscored.'
         : 'Choose the strongest match. Each correct record earns 10 points.',
     ) +
-    meter(n + (marked ? 1 : 0), 22) +
+    meter(n + (marked ? 1 : 0), routeCount) +
     `<div class="grid routing"><div><article class="card">${m ? `<span class="tag">${ar[0]} / PA ${ar[1]} / ${ar[3]}</span><h2>${target[4]}</h2><small>${ar[4]}</small>` : paper(i + 1)}</article>
- ${n === 3 ? '<p class="note">Focus on how the team responded to the warning.</p>' : n === 7 ? '<p class="note">Which process does Kerem describe?</p>' : ''}</div>
+ ${!m && i === 3 ? '<p class="note">Focus on how the team responded to the warning.</p>' : !m && i === 7 ? '<p class="note">Which process does Kerem describe?</p>' : ''}</div>
  <div class="choices">${opts.map(([j, id, t]) => opt(k, i, j, t, chosen === j, marked, id)).join('')}</div></div>
  ${marked ? '<div class="result">' + notice(chosen === ans, id + ' · ' + explain, 'TMMi v2.0 · ' + src) + '</div>' : ''}
- <div class="actions">${!marked ? button('Check match', `matchRoute('${k}',${i},${ans},${n})`, 'primary submit', chosen == null) : n === 21 ? advance('Map') : button(n === 7 ? 'Route the crew →' : 'Next match →', `position('route',${n + 1})`, 'primary forward')}
+ <div class="actions">${!marked ? button('Check match', `matchRoute('${k}',${i},${ans},${n})`, 'primary submit', chosen == null) : n === routeCount - 1 ? advance('Map') : button(n === recordIds.length - 1 ? 'Route the crew →' : 'Next match →', `position('route',${n + 1})`, 'primary forward')}
  ${n && marked ? button('← Previous match', `position('route',${n - 1})`, '') : ''}</div>`
   );
 }
 function matchRoute(k, i, a, n) {
   if (s[k][i] == null || s.marked[k + i]) return;
   s.marked[k + i] = true;
-  if (n === 21) s.done.sort = true;
+  if (n === routeCount - 1) s.done.sort = true;
   chime(s[k][i] === a);
   render(false);
   $('.result').scrollIntoView({ block: 'nearest' });

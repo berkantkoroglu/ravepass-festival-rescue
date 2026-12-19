@@ -8,7 +8,9 @@ const stages = [
     c: '#53ffcf',
     name: 'Pulse',
     title: 'Pre-test',
-    task: 'Take eight short scenarios to record your starting point.',
+    task: classroom
+      ? 'Answer three opening questions.'
+      : 'Take eight short scenarios to record your starting point.',
     key: 'pre',
   },
   {
@@ -17,7 +19,9 @@ const stages = [
     c: '#ff92e3',
     name: 'Lotus',
     title: 'Evidence',
-    task: 'Meet the team. Open all eight records from the night of the outage.',
+    task: classroom
+      ? 'Open the warning, test approach and daily report.'
+      : 'Meet the team. Open all eight records from the night of the outage.',
     key: 'evidence',
   },
   {
@@ -26,7 +30,9 @@ const stages = [
     c: '#ffce70',
     name: 'Solar',
     title: 'Sort',
-    task: 'Match the records to goals, then route 14 short assignments.',
+    task: classroom
+      ? 'Match three records to their testing goals.'
+      : 'Match the records to goals, then route 14 short assignments.',
     key: 'sort',
   },
   {
@@ -44,7 +50,9 @@ const stages = [
     c: '#ff9665',
     name: 'Ember',
     title: 'Rate goals',
-    task: 'Inspect the practices. Rate seven goals and justify three choices.',
+    task: classroom
+      ? 'Rate progress monitoring and corrective action.'
+      : 'Inspect the practices and rate seven goals.',
     key: 'rate',
   },
   {
@@ -53,7 +61,9 @@ const stages = [
     c: '#72ffa8',
     name: 'Canopy',
     title: 'Roll up',
-    task: 'Use complete rating sets to decide how far a result can travel.',
+    task: classroom
+      ? 'Combine one complete set of goal ratings.'
+      : 'Combine ratings and check for missing evidence.',
     key: 'roll',
   },
   {
@@ -71,7 +81,9 @@ const stages = [
     c: '#ff97bc',
     name: 'Encore',
     title: 'Post-test',
-    task: 'Retry the eight scenarios. See your badge and the next festival.',
+    task: classroom
+      ? 'Answer the three questions again and see your results.'
+      : 'Retry the eight scenarios. See your badge and the next festival.',
     key: 'post',
   },
 ];
@@ -104,7 +116,7 @@ function settings() {
     `<div class="line row"><b>Original soundtrack</b>${button(s.mute ? 'Turn on' : 'Mute', 'soundToggle();settings()', '')}</div><label class="line row">Volume <input style="width:55%" type="range" min="0" max="0.8" step=".05" value="${s.volume ?? 0.32}" oninput="s.volume=+this.value;save();mix()"></label>
  <div class="line row">Reduce motion ${button(s.still ? 'On' : 'Off', "s.still=!s.still;document.body.classList.toggle('still',s.still);save();settings()", '')}</div>
  <div class="actions">${button('How to play', 'tutorial(0)', '')}${button('Stage list', 'stageList()', '')}${button('Full screen', 'full()', '')}${button('Start over', 'reset()', '')}</div>
- <p class="note">${saved ? 'Your progress stays in this browser.' : 'Local saves are unavailable. Keep this tab open.'} Start over erases this run.</p><small>CO6 / G12 • Festival edition 3.2 • K1, K2, K5</small>`,
+ <p class="note">${saved ? 'Your progress stays in this browser.' : 'Local saves are unavailable. Keep this tab open.'} Start over erases this run.</p><small>CO6 / G12 • Festival edition 3.3 • K1, K2, K5</small>`,
   );
 }
 async function full() {
@@ -124,19 +136,26 @@ function toast(t) {
   toastTimer = setTimeout(() => el.classList.remove('visible'), 3400);
 }
 function status() {
-  $('#score').textContent = points() + ' / 290 pts';
+  $('#score').textContent = points() + ' / ' + maxPoints + ' pts';
   $('#stamps').textContent = countDone() + ' / 8 stages';
   $('#back').hidden = !['task', 'room'].includes(mode);
   syncSound();
   tick();
 }
 function tick() {
-  let left = 2700 - elapsed();
+  let left = minutes * 60 - elapsed();
   $('#timer').textContent = (left < 0 ? '+' : '') + clock(left);
-  $('#timer').title = '45-minute guide from the case brief. Overtime is allowed.';
+  $('#timer').title = minutes + '-minute guide from the case brief. Overtime is allowed.';
 }
 setInterval(tick, 1000);
 function boot() {
+  const switcher = $('#modeSwitch');
+  switcher.href = classroom ? '?mode=full' : '?mode=classroom';
+  switcher.textContent = classroom ? 'Full case · 30–45 min' : 'Classroom · 5 min';
+  $('#runLabel').textContent =
+    runName + ' · ' + (classroom ? '5 MIN' : '30–45 MIN') + ' · TMMi + TAMAR';
+  $('#entry').setAttribute('aria-label', 'Enter festival · ' + runName);
+
   $('#menu').innerHTML = icon('M3 6H21 M3 12H21 M3 18H21');
   Object.assign(s, { pos: s.pos || {}, marked: s.marked || {}, at: s.at || 1 });
   $('#sparks').width = 1672;
@@ -304,7 +323,7 @@ const guide = [
   ],
   [
     'Follow the glowing sign',
-    `Start with <b>01 Pulse</b> for eight baseline decisions. <b>02 Lotus</b> gives you a short briefing and eight records. Then the five investigation stages open. Walk up to a door and press E to enter. Inside, approach the stage DJ and press E again to start the activity. You can also click or tap the building and DJ. Esc takes you back one step. Map returns to the plaza.`,
+    `Start with <b>01 Pulse</b> for ${q.length} baseline questions. <b>02 Lotus</b> gives you a short briefing and ${recordIds.length} records. Then the five investigation stages open. Walk up to a door and press E to enter. Inside, approach the stage DJ and press E again to start the activity. You can also click or tap the building and DJ. Esc takes you back one step. Map returns to the plaza.`,
   ],
   [
     'Build a case with TMMi',
@@ -316,7 +335,7 @@ const guide = [
   ],
   [
     'Finish your set',
-    `<b>08 Encore</b> repeats the eight scenarios, then shows your results and the next season. The five investigation stages are worth 290 points. The timer starts at Lotus and never locks you out. Return to me anytime.`,
+    `<b>08 Encore</b> repeats the ${q.length} scenarios, then shows your results and the next season. The five investigation stages are worth ${maxPoints} points. The timer starts at Lotus and never locks you out. Return to me anytime.`,
   ],
 ];
 function tutorial(i = 0) {

@@ -1,6 +1,6 @@
 {
   "name": "ravepass-festival-rescue",
-  "version": "3.2.0",
+  "version": "3.3.0",
   "private": true,
   "description": "An interactive festival investigation for learning TMMi and TAMAR.",
   "license": "UNLICENSED",
@@ -9,7 +9,7 @@
   },
   "scripts": {
     "build": "node scripts/release.mjs",
-    "test": "node tests/journey.cjs && node tests/journey.cjs --mobile --perfect"
+    "test": "node tests/journey.cjs && node tests/journey.cjs --mobile --perfect && node tests/journey.cjs --full"
   },
   "devDependencies": {
     "playwright": "1.56.1"

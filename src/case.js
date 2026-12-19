@@ -1,7 +1,7 @@
 const DATA = {
   lo: [
     'Distinguish a document’s existence from evidence that the team puts it into practice.',
-    'Match records to goals, assign N, P, L or F when evidence permits, and justify the rating.',
+    'Match records to goals, assign N, P, L or F when evidence permits, and compare your decision with the expert rationale.',
     'Derive area and level ratings from complete sets and choose actions that address the weakest goals.',
   ],
   ev: [

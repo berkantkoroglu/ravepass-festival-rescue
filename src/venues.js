@@ -4,7 +4,7 @@ const venues = [
   null,
   [
     'Mika',
-    'Use your own judgment for the eight opening questions. Your starting score is separate from festival points.',
+    'Use your own judgment for the opening questions. Your starting score is separate from festival points.',
     335,
     1315,
     0,
@@ -32,7 +32,7 @@ const venues = [
   ],
   [
     'Ash',
-    'For each practice, look for implementation and gaps. In your note, connect a record to a practice and explain why a gap matters.',
+    'For each practice, look for implementation and gaps. Compare the record with the practice, then select the rating that best fits.',
     397,
     1370,
     24,
@@ -53,7 +53,7 @@ const venues = [
   ],
   [
     'Rin',
-    'Finish the eight questions, compare your scores by outcome and export your anonymous report before starting over.',
+    'Finish the questions, compare your scores by outcome and export your anonymous report before starting over.',
     1336,
     340,
     14,

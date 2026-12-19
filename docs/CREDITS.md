@@ -8,7 +8,7 @@ SENG 440 · CO6 · G12 · Evidence sorting · K1, K2 and K5
 
 The fictional festival case uses the course editions of the following references.
 
-- **TMMi Framework v2.0** for process areas, goals and practices. The case covers seven goals in depth and fourteen further practice matches.
+- **TMMi Framework v2.0** for process areas, goals and practices. The full case covers seven goals in depth and fourteen further practice matches.
 - **TAMAR R1.3** for evidence consistency and rating guidance. See sections 3.3.2.3, 3.4.2 and 3.4.3, and the aggregation material referenced in the activity.
 
 The classroom exercise simplifies assessment decisions. The Ember follow-up is an explicit scenario assumption. The original daily report alone does not establish full progress-monitoring coverage. The score and badge are in-game feedback.

@@ -1,5 +1,12 @@
 # Changelog
 
+## 3.3.0 · Classroom session
+
+- Start the short route by default, with a separate full case on the gate screen.
+- Reduce 50 decisions to 14 while keeping all eight venues and three learning outcomes.
+- Remove free-text answers from Ember in both modes. Retain the follow-up and expert explanations.
+- Separate progress, scoring and result exports by session type.
+
 ## 3.2.0 · Stage DJs
 
 - Each venue has its own DJ with twin turntables. Press E nearby or tap the DJ to start the activity.

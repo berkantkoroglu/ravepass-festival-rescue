@@ -8,13 +8,28 @@
 
 ![An overhead view of eight festival venues surrounding DJ Nova and a dancing crowd](docs/images/plaza.jpg)
 
-**English** · Single player · 30–45 minutes · Keyboard, mouse or touch
+**English** · Single player · Classroom or full case · Keyboard, mouse or touch
 
 </div>
 
 The scanners have stopped. Fans have waited 75 minutes, and some wristbands have been charged twice. As the festival's test assessor, you work backwards through a trail of emails, reports and interviews. Your job is to decide what the evidence supports and which changes would make the next opening safer.
 
 RavePass is an educational browser game for **SENG 440 · CO6 · G12**. It uses TMMi to identify testing goals and practices, then introduces TAMAR through evidence checks, rating decisions and aggregation. The case is fictional. The results describe a classroom exercise and cannot establish an organization's maturity level.
+
+## Choose your session
+
+**Enter Festival** starts a classroom run with 14 decisions across all eight venues. Allow about five minutes for a presenter-led walkthrough. Use **Full case** at the top of the gate for the longer exercise. Progress and scores are saved separately. All responses use buttons or checkboxes.
+
+| Activity | Classroom | Full case |
+| --- | ---: | ---: |
+| Pulse / Encore | 3 questions each | 8 questions each |
+| Lotus | 3 records | 8 records |
+| Solar | 3 matches | 8 matches + 14 follow-ups |
+| Ember | 2 ratings | 7 ratings |
+| Canopy | 1 decision | 3 decisions |
+| Investigation score | 120 points | 290 points |
+
+Both modes include the Glacier interview, Orbit's two-action decision and the gate rehearsal. Use the full case for pilot measurements. The screenshots show the full case.
 
 ## Your first minute
 
@@ -33,11 +48,11 @@ Finish Pulse and Lotus first. Explore the five investigations in any order, then
 
 | Venue | Assignment | What to look for |
 | --- | --- | --- |
-| 01 · Pulse | Eight baseline questions | Record your starting judgment. |
-| 02 · Lotus | Briefing and eight case records | Separate a planned activity from one that happened. |
-| 03 · Solar | Sort records and route 14 follow-ups | Link each decision to a goal. |
+| 01 · Pulse | Baseline questions | Record your starting judgment. |
+| 02 · Lotus | Briefing and case records | Separate a planned activity from one that happened. |
+| 03 · Solar | Match records to goals | Link each decision to a goal. |
 | 04 · Glacier | Check an interview | Compare a person's claim with independent records. |
-| 05 · Ember | Rate seven goals | Request evidence and defend three judgments in writing. |
+| 05 · Ember | Rate goals | Request evidence and compare your selection with the expert answer. |
 | 06 · Canopy | Combine ratings | Check completeness before applying the rating rules. |
 | 07 · Orbit | Choose two improvements | Run a crowd surge and change one safeguard at a time. |
 | 08 · Encore | Post-test and debrief | Compare outcomes, review feedback and export your summary. |
@@ -59,7 +74,7 @@ Finish Pulse and Lotus first. Explore the five investigations in any order, then
 | **Map** | Return directly to the plaza |
 | Tap or click | Walk to a destination and interact |
 
-Stage lights and effects are on as soon as you enter. Reduced motion keeps the lighting still. The menu includes reduced motion, volume, fullscreen and a stage directory. The case timer starts at the Lotus briefing and allows overtime. The five investigations award up to **290 points**. The two eight-question tests are tracked separately. Written reasoning is intended for human review.
+Stage lights and effects are on as soon as you enter. Reduced motion keeps the lighting still. The menu includes reduced motion, volume, fullscreen and a stage directory. The case timer starts at the Lotus briefing and allows overtime. Pre-test and post-test results are tracked separately from points.
 
 ## Run locally
 
@@ -77,7 +92,7 @@ The build produces `RavePass.html` for offline sharing and `dist/` for static ho
 
 ## Privacy and attribution
 
-Progress and written reasons stay in browser storage when available. Changing the site, file location or browser can start a new save. The summary contains scores, choices and timing. It leaves out your written notes. Save it before using **Start over** on a shared device.
+Progress and choices stay in browser storage when available. Changing the site, file location or browser can start a new save. The summary contains scores, choices and timing. Save it before using **Start over** on a shared device.
 
 The app has no account system, remote score database or analytics code. Static hosting may log ordinary web requests. The answer key travels with the client, so use the game for learning and self-assessment.
 

@@ -1183,3 +1183,21 @@ body.still *,
     flex: 0 0 auto;
   }
 }
+
+#modeSwitch {
+  position: absolute;
+  z-index: 3;
+  right: clamp(12px, 3vw, 36px);
+  top: max(14px, env(safe-area-inset-top));
+  color: #e5fff8;
+  background: #100c27ed;
+  border: 1px solid #84d9cc;
+  padding: 10px 15px;
+  border-radius: 9px;
+  font: 700 14px/1.35 Space, sans-serif;
+  text-decoration: none;
+}
+#modeSwitch:hover, #modeSwitch:focus-visible {
+  background: var(--mint);
+  color: #100c27;
+}

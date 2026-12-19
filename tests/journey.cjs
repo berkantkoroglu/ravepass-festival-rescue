@@ -4,6 +4,7 @@ const { chromium } = require('playwright'),
   assert = require('node:assert/strict'),
   { resolve } = require('node:path'),
   { pathToFileURL } = require('node:url');
+const full = process.argv.includes('--full');
 const mobile = process.argv.includes('--mobile'),
   best = process.argv.includes('--perfect');
 async function run() {
@@ -16,7 +17,14 @@ async function run() {
     p.on('pageerror', (err) => errs.push(err.message));
     p.setDefaultTimeout(7000);
     await p.goto(process.env.GAME_URL || pathToFileURL(resolve(__dirname, '../index.html')).href);
+    if (full) await p.click('#modeSwitch');
+    await p.waitForFunction((expected) => classroom === !expected, full);
     const data = await p.evaluate(() => DATA);
+    const quizIds = full ? [0, 1, 2, 3, 4, 5, 6, 7] : [0, 3, 2];
+    const records = full ? [0, 1, 2, 3, 4, 5, 6, 7] : [3, 5, 6];
+    const goals = full ? [0, 1, 2, 3, 4, 5, 6] : [3, 4];
+    const total = full ? 290 : 120;
+    assert.equal(await p.innerText('#timer'), full ? '45:00' : '05:00');
     const click = (t) => p.locator(t).first().click(),
       bt = (t) => p.getByRole('button', { name: t, exact: true }).click();
     async function layout(label) {
@@ -99,14 +107,18 @@ async function run() {
       await p.keyboard.up('ArrowRight');
     }
     await hit(1);
-    let a = data.q.map((z) => z[2]),
-      choices = best ? a : [0, 1, 0, 1, 0, 3, 0, 2];
-    for (let i = 0; i < 8; i++) {
+    let a = quizIds.map((i) => data.q[i][2]),
+      choices = best ? a : quizIds.map((i) => [0, 1, 0, 1, 0, 3, 0, 2][i]);
+    for (let i = 0; i < a.length; i++) {
       await pick(choices[i]);
       if (!i) await layout('pre');
       await submit();
     }
-    assert((await p.locator('.result').innerText()).includes(best ? '8 / 8' : '5 / 8'));
+    assert(
+      (await p.locator('.result').innerText()).includes(
+        best ? a.length + ' / ' + a.length : full ? '5 / 8' : '1 / 3',
+      ),
+    );
     await next();
     await hit(2);
     await layout('intro');
@@ -116,7 +128,9 @@ async function run() {
     await layout('rules');
     await next();
     await layout('room');
-    for (let i = 0; i < 8; i++) {
+    assert.equal(await p.locator('.doc').count(), records.length);
+    for (let i = 0; i < records.length; i++) {
+      assert.match(await p.locator('.doc').nth(i).innerText(), new RegExp('E' + (records[i] + 1)));
       await p.locator('.doc').nth(i).click();
       if (i === 3) await layout('mail');
       await esc();
@@ -126,8 +140,8 @@ async function run() {
     await hit(3);
     let map = [0, 1, 2, best ? 4 : 3, 5, 6, 3, 2],
       order = [1, 0, 2, 3, 7, 4, 6, 5, 8, 11, 12, 9, 10, 13];
-    for (let i = 0; i < 22; i++) {
-      let j = i < 8 ? map[i] : data.quick[order[i - 8]][0].slice(-1);
+    for (let i = 0; i < (full ? 22 : 3); i++) {
+      let j = i < records.length ? map[records[i]] : data.quick[order[i - 8]][0].slice(-1);
       await pick(j);
       if (i === 3) await layout('sort');
       await submit();
@@ -136,7 +150,7 @@ async function run() {
         await layout('sortfb');
       }
       if (i === 17) await layout('micro');
-      if (i < 21) await forward();
+      if (i < (full ? 21 : 2)) await forward();
     }
     await next();
     await hit(4);
@@ -148,7 +162,8 @@ async function run() {
     await hit(5);
     let keys = data.g.map((z) => z[5]);
     if (!best) keys[4] = 'P';
-    for (let i = 0; i < 7; i++) {
+    for (const i of goals) {
+      assert.equal(await p.locator('main textarea').count(), 0);
       if (i === 3) {
         await layout('request');
         await bt('Request follow-up');
@@ -158,18 +173,7 @@ async function run() {
       if (i === 4) await layout('r4');
       let j = 'NPLF'.indexOf(keys[i]);
       await click('.rating button:nth-child(' + (j + 1) + ')');
-      if ([0, 3, 4].includes(i)) {
-        assert(await p.locator('main .submit').isDisabled());
-        await p.locator('main textarea').fill(
-          {
-            0: 'E1 states principles but P1.2 lacks clear quality expectations.',
-            3: 'E7 and the follow-up cover five practices. P1.2 reviews are regularly late.',
-            4: best
-              ? 'E4 shows the warning but no ownership or closure.'
-              : 'E4 reports the issue and proposes a load test, so I gave partial credit.',
-          }[i],
-        );
-      }
+      assert(await p.locator('main .submit').isEnabled());
       if (i === 4) {
         await y('.submit');
         await layout('decision');
@@ -178,20 +182,21 @@ async function run() {
         await p.reload();
         await click('#entry');
         await hit(5);
-        assert((await p.locator('main textarea').inputValue()).includes('E7'));
+        assert.equal(await p.locator('.rating .picked').count(), 1);
+        assert.equal(await p.locator('main textarea').count(), 0);
       }
       await submit();
       await y('#comparison');
       if (i === 3) await layout('progress');
       if (i === 4) await layout('feedback');
-      if (i !== 6) await bt('Next goal →');
+      if (i !== goals.at(-1)) await bt('Next goal →');
       else await next();
     }
     await hit(6);
-    for (let i = 0; i < 3; i++) {
+    for (let i = 0; i < (full ? 3 : 1); i++) {
       await pick(data.roll[i][2]);
       await submit();
-      if (i < 2) await forward();
+      if (full && i < 2) await forward();
     }
     await y('.result');
     await layout('roll');
@@ -213,16 +218,24 @@ async function run() {
     await layout('gate');
     await next();
     await hit(8);
-    for (let i = 0; i < 8; i++) {
+    for (let i = 0; i < a.length; i++) {
       await pick(a[i]);
       await submit();
       if (i === 2) await layout('post');
-      if (i < 7) await forward();
+      if (i < a.length - 1) await forward();
     }
     await next();
     await layout('end');
-    assert.equal(await p.locator('#score').innerText(), (best ? '290' : '270') + ' / 290 pts');
+    assert.equal(
+      await p.locator('#score').innerText(),
+      (best ? total : total - 20) + ' / ' + total + ' pts',
+    );
     assert((await p.locator('#results').inputValue()).includes('TMC G1 L / L'));
+    const result = await p.locator('#results').inputValue();
+    assert.equal(result.includes('Quick matches'), full);
+    assert.equal(result.includes('Post ' + a.length + '/' + a.length), true);
+    assert.equal(result.includes('undefined'), false);
+    assert.equal(await p.locator('main details').count(), goals.length);
     await y('#results');
     await layout('out');
 
@@ -239,7 +252,12 @@ async function run() {
     await click('#back');
     assert.equal(await p.locator('#stamps').innerText(), '8 / 8 stages');
     assert.deepEqual(errs, []);
-    console.log('Passed all eight venues', mobile ? 'mobile' : 'desktop', best ? 290 : 270);
+    console.log(
+      'Passed all eight venues',
+      mobile ? 'mobile' : 'desktop',
+      full ? 'full' : 'classroom',
+      best ? total : total - 20,
+    );
   } finally {
     await b.close();
   }

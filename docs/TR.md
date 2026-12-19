@@ -13,18 +13,22 @@ Festivalde tarayıcılar çöktü. 8.000 kişi 75 dakika bekledi. Test ekibinin 
 
 ![DJ Pulse](images/pulse.jpg)
 
-**Esc** açık pencereyi kapatır. Görev içindeyken salona, salondayken meydana döner. **Map** doğrudan meydana çıkar. Yazı yazarken hareket kısayolları devreye girmez.
+**Esc** açık pencereyi kapatır. Görev içindeyken salona, salondayken meydana döner. **Map** doğrudan meydana çıkar. Yanıtlar için yazı yazman gerekmez.
 
 ## Görevler
 
-Pulse ön testinden sonra Lotus’ta sekiz kaydı aç. Sonraki beş sahneyi dilediğin sırayla gez. Solar’da kanıtları sınıflandır, Glacier’da görüşmeyi doğrula, Ember’da hedefleri puanla ve Canopy’de puanları birleştir. Orbit’te iki değişiklik seç ve giriş kuyruğunu yeniden canlandır. Encore son test ve sonuç raporunu açar.
+**Enter Festival** varsayılan olarak sınıf turunu açar. Süre hedefi beş dakikadır ve süre dolduğunda oyun devam eder. Üçer soruluk ön ve son test, üç kanıt eşleştirmesi, bir görüşme kararı, iki hedef puanlaması, bir birleştirme sorusu ve bir iyileştirme görevi vardır. Oyun puanı 120 üzerinden hesaplanır.
+
+Sağ üstteki **Full case** düğmesiyle uzun sürüme geçebilirsin. Burada sekizer soruluk ön ve son test ile 290 puanlık tam görev seti korunur. İki modun ilerleme kayıtları ayrıdır. İki modda da yazılı yanıt istenmez.
+
+Pulse ön testinden sonra Lotus’ta sınıf turunda üç, uzun turda sekiz kaydı aç. Sonraki beş sahneyi dilediğin sırayla gez. Solar’da kanıtları sınıflandır, Glacier’da görüşmeyi doğrula, Ember’da hedefleri puanla ve Canopy’de puanları birleştir. Orbit’te iki değişiklik seç ve giriş kuyruğunu yeniden canlandır. Encore son test ve sonuç raporunu açar.
 
 TMMi, test sürecinde hangi hedef ve uygulamaları arayacağını gösterir. TAMAR, kanıtın bir kararı destekleyip desteklemediğini değerlendirirken ve puanları birleştirirken yol gösterir.
 
 ## Sınıfta kullanım
 
 - Sunumda DJ Nova’nın **Quick demo** seçeneğiyle bir dakikalık örnek yapabilirsin. Bir uyarının kayda geçmesi ile problemin çözüldüğünün doğrulanması arasındaki farkı tartışın.
-- Gerçek bir pilotta önce ön testi tamamlayın. Otomatik test ve sunum skorları pilot verisi sayılmaz.
+- Gerçek bir pilotta **Full case** seçeneğini kullanın ve önce ön testi tamamlayın. Otomatik test ve sunum skorları pilot verisi sayılmaz.
 - Sonunda **Copy summary** veya **Save text file** ile anonim özeti kaydet. Ortak bilgisayarda sonraki kişi için menüden **Start over** seçeneğini kullan.
 - İlerleme tarayıcıya özeldir. Çevrimdışı sürümden canlı siteye kendiliğinden taşınmaz.
 
