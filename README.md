@@ -18,7 +18,7 @@ RavePass is an educational browser game for **SENG 440 · CO6 · G12**. It uses 
 
 ## Choose your session
 
-**Enter Festival** starts a classroom run with 14 decisions across all eight venues. Allow about five minutes for a presenter-led walkthrough. Use **Full case** at the top of the gate for the longer exercise. Progress and scores are saved separately. All responses use buttons or checkboxes.
+**Enter Festival** starts a classroom run with 14 decisions across all eight venues. Both modes are untimed. Use **Full case** at the top of the gate for the longer exercise. Progress and scores are saved separately. All responses use buttons or checkboxes.
 
 | Activity | Classroom | Full case |
 | --- | ---: | ---: |
@@ -31,7 +31,7 @@ RavePass is an educational browser game for **SENG 440 · CO6 · G12**. It uses 
 
 Both modes include the Glacier interview, Orbit's two-action decision and the gate rehearsal. Use the full case for pilot measurements. The screenshots show the full case.
 
-## Your first minute
+## Getting started
 
 1. Select **Enter Festival**. Find the yellow player marker and head to the green headphones in the upper left.
 2. When **E · Enter Pulse** appears, press **E**. Inside, walk up to **DJ Pulse** and press **E** again to start the pre-test.
@@ -74,7 +74,7 @@ Finish Pulse and Lotus first. Explore the five investigations in any order, then
 | **Map** | Return directly to the plaza |
 | Tap or click | Walk to a destination and interact |
 
-Stage lights and effects are on as soon as you enter. Reduced motion keeps the lighting still. The menu includes reduced motion, volume, fullscreen and a stage directory. The case timer starts at the Lotus briefing and allows overtime. Pre-test and post-test results are tracked separately from points.
+Stage lights and effects are on as soon as you enter. Reduced motion keeps the lighting still. The menu includes reduced motion, volume, fullscreen and a stage directory. Pre-test and post-test results are tracked separately from points.
 
 ## Run locally
 
@@ -92,7 +92,7 @@ The build produces `RavePass.html` for offline sharing and `dist/` for static ho
 
 ## Privacy and attribution
 
-Progress and choices stay in browser storage when available. Changing the site, file location or browser can start a new save. The summary contains scores, choices and timing. Save it before using **Start over** on a shared device.
+Progress and choices stay in browser storage when available. Changing the site, file location or browser can start a new save. The summary contains scores and choices. Save it before using **Start over** on a shared device.
 
 The app has no account system, remote score database or analytics code. Static hosting may log ordinary web requests. The answer key travels with the client, so use the game for learning and self-assessment.
 

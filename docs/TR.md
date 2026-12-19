@@ -17,7 +17,7 @@ Festivalde tarayıcılar çöktü. 8.000 kişi 75 dakika bekledi. Test ekibinin 
 
 ## Görevler
 
-**Enter Festival** varsayılan olarak sınıf turunu açar. Süre hedefi beş dakikadır ve süre dolduğunda oyun devam eder. Üçer soruluk ön ve son test, üç kanıt eşleştirmesi, bir görüşme kararı, iki hedef puanlaması, bir birleştirme sorusu ve bir iyileştirme görevi vardır. Oyun puanı 120 üzerinden hesaplanır.
+**Enter Festival** varsayılan olarak sınıf turunu açar. Sınıf turunda ve uzun sürümde süre sınırı yoktur. İki modda da kendi hızında ilerleyebilirsin. Üçer soruluk ön ve son test, üç kanıt eşleştirmesi, bir görüşme kararı, iki hedef puanlaması, bir birleştirme sorusu ve bir iyileştirme görevi vardır. Oyun puanı 120 üzerinden hesaplanır.
 
 Sağ üstteki **Full case** düğmesiyle uzun sürüme geçebilirsin. Burada sekizer soruluk ön ve son test ile 290 puanlık tam görev seti korunur. İki modun ilerleme kayıtları ayrıdır. İki modda da yazılı yanıt istenmez.
 
@@ -27,7 +27,7 @@ TMMi, test sürecinde hangi hedef ve uygulamaları arayacağını gösterir. TAM
 
 ## Sınıfta kullanım
 
-- Sunumda DJ Nova’nın **Quick demo** seçeneğiyle bir dakikalık örnek yapabilirsin. Bir uyarının kayda geçmesi ile problemin çözüldüğünün doğrulanması arasındaki farkı tartışın.
+- Sunumda DJ Nova’nın **Quick demo** seçeneğiyle kısa bir örnek yapabilirsin. Bir uyarının kayda geçmesi ile problemin çözüldüğünün doğrulanması arasındaki farkı tartışın.
 - Gerçek bir pilotta **Full case** seçeneğini kullanın ve önce ön testi tamamlayın. Otomatik test ve sunum skorları pilot verisi sayılmaz.
 - Sonunda **Copy summary** veya **Save text file** ile anonim özeti kaydet. Ortak bilgisayarda sonraki kişi için menüden **Start over** seçeneğini kullan.
 - İlerleme tarayıcıya özeldir. Çevrimdışı sürümden canlı siteye kendiliğinden taşınmaz.

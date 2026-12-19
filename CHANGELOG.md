@@ -1,5 +1,9 @@
 # Changelog
 
+## 3.3.1 · Untimed sessions
+
+- Removed countdowns and elapsed times from both modes and result exports. Existing progress and scores are preserved.
+
 ## 3.3.0 · Classroom session
 
 - Start the short route by default, with a separate full case on the gate screen.

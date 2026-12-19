@@ -18,13 +18,15 @@ async function run() {
     p.setDefaultTimeout(7000);
     await p.goto(process.env.GAME_URL || pathToFileURL(resolve(__dirname, '../index.html')).href);
     if (full) await p.click('#modeSwitch');
-    await p.waitForFunction((expected) => classroom === !expected, full);
+    await p.waitForFunction((expected) => typeof classroom !== 'undefined' && classroom === !expected, full);
     const data = await p.evaluate(() => DATA);
     const quizIds = full ? [0, 1, 2, 3, 4, 5, 6, 7] : [0, 3, 2];
     const records = full ? [0, 1, 2, 3, 4, 5, 6, 7] : [3, 5, 6];
     const goals = full ? [0, 1, 2, 3, 4, 5, 6] : [3, 4];
     const total = full ? 290 : 120;
-    assert.equal(await p.innerText('#timer'), full ? '45:00' : '05:00');
+    assert.equal(await p.locator('#timer').count(), 0);
+    assert.equal(await p.innerText('#modeSwitch'), full ? 'Classroom' : 'Full case');
+    assert.doesNotMatch(await p.innerText('#runLabel'), /\d+\s*min/i);
     const click = (t) => p.locator(t).first().click(),
       bt = (t) => p.getByRole('button', { name: t, exact: true }).click();
     async function layout(label) {
@@ -92,7 +94,7 @@ async function run() {
     await p.waitForSelector('dialog[open]');
     await layout('nova');
     {
-      await bt('Quick demo · 60 sec');
+      await bt('Quick demo');
       await click('dialog .rating button:nth-child(2)');
       assert(await p.locator('dialog .warn').count());
       await layout('demo');
@@ -232,6 +234,9 @@ async function run() {
     );
     assert((await p.locator('#results').inputValue()).includes('TMC G1 L / L'));
     const result = await p.locator('#results').inputValue();
+    assert.doesNotMatch(result, /Brief to post|\d+:\d\d/);
+    assert.doesNotMatch(await p.innerText('main'), /Brief to post/);
+    assert(await p.evaluate(() => !('start' in s) && !('end' in s)));
     assert.equal(result.includes('Quick matches'), full);
     assert.equal(result.includes('Post ' + a.length + '/' + a.length), true);
     assert.equal(result.includes('undefined'), false);

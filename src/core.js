@@ -7,7 +7,6 @@ const roll = classroom ? [DATA.roll[0]] : DATA.roll;
 const recordIds = classroom ? [3, 5, 6] : ev.map((_, i) => i);
 const ratingIds = classroom ? [3, 4] : g.map((_, i) => i);
 const maxPoints = recordIds.length * 10 + 20 + ratingIds.length * 20 + roll.length * 10 + 20;
-const minutes = classroom ? 5 : 45;
 const runName = classroom ? 'Classroom' : 'Full case';
 const $ = (s) => document.querySelector(s),
   app = $('main'),
@@ -52,7 +51,12 @@ let s = {
   saved = true;
 try {
   let t = JSON.parse(localStorage.getItem(key));
-  if (t && t.done) s = t;
+  if (t && t.done) {
+    // Keep progress from earlier timed runs without carrying over timestamps.
+    delete t.start;
+    delete t.end;
+    s = t;
+  }
 } catch {}
 function save() {
   try {
@@ -88,12 +92,6 @@ const maps = [0, 1, 2, 4, 5, 6, 3, 2],
       : points() >= maxPoints * 0.6
         ? 'Assessor'
         : 'Junior Assessor';
-const elapsed = () => (s.start ? Math.max(0, Math.floor(((s.end || Date.now()) - s.start) / 1000)) : 0);
-function clock(t) {
-  return [Math.floor(Math.abs(t) / 60), Math.abs(t) % 60]
-    .map((n) => String(n).padStart(2, '0'))
-    .join(':');
-}
 const button = (t, fn, cls = 'primary', dis = false) =>
     `<button class="${cls}" onclick="${fn}" ${dis ? 'disabled' : ''}>${t}</button>`,
   advance = (t = 'Continue', dis = false) => advanceBtn(t, dis);
@@ -253,7 +251,7 @@ function split(k, l) {
 }
 function summary() {
   return [
-    'RavePass Gate Check 2.1 | Festival edition 3.3 | ' + runName,
+    'RavePass Gate Check 2.1 | Festival edition 3.3.1 | ' + runName,
     'Pre ' +
       correct('pre', q) +
       '/' +
@@ -268,7 +266,6 @@ function summary() {
       maxPoints +
       ' | ' +
       badge(),
-    'Brief to post ' + clock(elapsed()),
     ...lo.map((_, i) => 'LO' + (i + 1) + ' ' + split('pre', i + 1) + ' → ' + split('post', i + 1)),
     ...q.map(
       (v, i) =>
@@ -304,11 +301,7 @@ function finish() {
     heading(
       'Debrief / 8 stages complete',
       badge() + ' · ' + points() + ' / ' + maxPoints,
-      'Brief to post-test ' +
-        clock(elapsed()) +
-        ' · ' +
-        runName +
-        ' · The badge reflects your decisions.',
+      runName + ' · The badge reflects your decisions.',
     ) +
     `<div class="grid"><div class="card"><span class="tag">Pre-test → post-test</span><h2 class="big">${correct('pre', q)} / ${q.length} → ${correct('post', q)} / ${q.length}</h2>${lo.map((t, i) => `<div class="line"><b>LO${i + 1} &nbsp; ${split('pre', i + 1)} → ${split('post', i + 1)}</b><br>${t}</div>`).join('')}</div>
 <div class="card"><span class="tag">Next season / scenario</span><h2>${good ? 'The team rehearses before opening.' : 'The next opening is still at risk.'}</h2><ul>

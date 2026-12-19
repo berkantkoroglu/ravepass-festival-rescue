@@ -60,7 +60,6 @@ function answer(k, i, bank) {
   let last = i === bank.length - 1;
   if (last) {
     s.done[k] = true;
-    if (k === 'post') s.end = Date.now();
   }
   if (k === 'pre' && !last) {
     position(k, i + 1);

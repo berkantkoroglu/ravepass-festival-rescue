@@ -116,7 +116,7 @@ function settings() {
     `<div class="line row"><b>Original soundtrack</b>${button(s.mute ? 'Turn on' : 'Mute', 'soundToggle();settings()', '')}</div><label class="line row">Volume <input style="width:55%" type="range" min="0" max="0.8" step=".05" value="${s.volume ?? 0.32}" oninput="s.volume=+this.value;save();mix()"></label>
  <div class="line row">Reduce motion ${button(s.still ? 'On' : 'Off', "s.still=!s.still;document.body.classList.toggle('still',s.still);save();settings()", '')}</div>
  <div class="actions">${button('How to play', 'tutorial(0)', '')}${button('Stage list', 'stageList()', '')}${button('Full screen', 'full()', '')}${button('Start over', 'reset()', '')}</div>
- <p class="note">${saved ? 'Your progress stays in this browser.' : 'Local saves are unavailable. Keep this tab open.'} Start over erases this run.</p><small>CO6 / G12 • Festival edition 3.3 • K1, K2, K5</small>`,
+ <p class="note">${saved ? 'Your progress stays in this browser.' : 'Local saves are unavailable. Keep this tab open.'} Start over erases this run.</p><small>CO6 / G12 • Festival edition 3.3.1 • K1, K2, K5</small>`,
   );
 }
 async function full() {
@@ -140,20 +140,12 @@ function status() {
   $('#stamps').textContent = countDone() + ' / 8 stages';
   $('#back').hidden = !['task', 'room'].includes(mode);
   syncSound();
-  tick();
 }
-function tick() {
-  let left = minutes * 60 - elapsed();
-  $('#timer').textContent = (left < 0 ? '+' : '') + clock(left);
-  $('#timer').title = minutes + '-minute guide from the case brief. Overtime is allowed.';
-}
-setInterval(tick, 1000);
 function boot() {
   const switcher = $('#modeSwitch');
   switcher.href = classroom ? '?mode=full' : '?mode=classroom';
-  switcher.textContent = classroom ? 'Full case · 30–45 min' : 'Classroom · 5 min';
-  $('#runLabel').textContent =
-    runName + ' · ' + (classroom ? '5 MIN' : '30–45 MIN') + ' · TMMi + TAMAR';
+  switcher.textContent = classroom ? 'Full case' : 'Classroom';
+  $('#runLabel').textContent = runName + ' · TMMi + TAMAR';
   $('#entry').setAttribute('aria-label', 'Enter festival · ' + runName);
 
   $('#menu').innerHTML = icon('M3 6H21 M3 12H21 M3 18H21');
@@ -303,7 +295,6 @@ function openStage(i) {
   if ((i === 9 && !s.done.post) || (i !== 9 && !allowed(i))) return;
 
   if (i < 9 && (mode !== 'room' || roomId !== i || roomTarget() !== 'dj')) return;
-  if (i === 2 && !s.start) s.start = Date.now();
   s.at = i;
   setMode('task');
   render();
@@ -335,7 +326,7 @@ const guide = [
   ],
   [
     'Finish your set',
-    `<b>08 Encore</b> repeats the ${q.length} scenarios, then shows your results and the next season. The five investigation stages are worth ${maxPoints} points. The timer starts at Lotus and never locks you out. Return to me anytime.`,
+    `<b>08 Encore</b> repeats the ${q.length} scenarios, then shows your results and the next season. The five investigation stages are worth ${maxPoints} points. Play at your own pace. Return to me anytime.`,
   ],
 ];
 function tutorial(i = 0) {
@@ -344,7 +335,7 @@ function tutorial(i = 0) {
     'DJ Nova',
     `<div class="djTalk"><canvas id="portrait" width="114" height="104"></canvas><div><span class="tiny">TUTORIAL &nbsp; ${i + 1} / 5</span><h2>${title}</h2></div></div><p>${words}</p>
  <div class="actions">${i ? button('Back', 'tutorial(' + (i - 1) + ')', '') : ''}${i < 4 ? button('Next →', 'tutorial(' + (i + 1) + ')') : button('Go to ' + (stages[current()]?.name || 'results'), 'visit(' + current() + ')')}${button('Stage list', 'stageList()', '')}</div>
- <div class="actions">${button('Quick demo · 60 sec', 'soundcheck()', 'link')}${button('Field guide', 'rules()', 'link')}${button('Close guide', 'modal.close()', 'link')}</div>`,
+ <div class="actions">${button('Quick demo', 'soundcheck()', 'link')}${button('Field guide', 'rules()', 'link')}${button('Close guide', 'modal.close()', 'link')}</div>`,
   );
   let p = $('#portrait').getContext('2d');
   p.imageSmoothingEnabled = false;
